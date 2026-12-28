@@ -18,6 +18,7 @@ public sealed class Plugin : IDalamudPlugin
     [PluginService] internal static IPluginLog Log { get; private set; } = null!;
 
     private const string CommandName = "/laosx";
+    private const string ConfigCommandName = "/laosxconfig";
 
     public Configuration Configuration { get; init; }
     public readonly WindowSystem WindowSystem = new("LaosxPlugin");
@@ -34,7 +35,11 @@ public sealed class Plugin : IDalamudPlugin
 
         CommandManager.AddHandler(CommandName, new CommandInfo(OnCommand)
         {
-            HelpMessage = "Toggle enemy cast bars. Use /laosx config for settings.",
+            HelpMessage = "Toggle enemy cast bars. Use /laosxconfig for settings.",
+        });
+        CommandManager.AddHandler(ConfigCommandName, new CommandInfo(OnConfigCommand)
+        {
+            HelpMessage = "Open Laosx Plugin settings.",
         });
 
         PluginInterface.UiBuilder.Draw += WindowSystem.Draw;
@@ -52,6 +57,7 @@ public sealed class Plugin : IDalamudPlugin
         ConfigWindow.Dispose();
         CastBarWindow.Dispose();
         CommandManager.RemoveHandler(CommandName);
+        CommandManager.RemoveHandler(ConfigCommandName);
     }
 
     private void OnCommand(string command, string args)
@@ -61,6 +67,8 @@ public sealed class Plugin : IDalamudPlugin
         else
             ToggleMainUi();
     }
+
+    private void OnConfigCommand(string command, string args) => ToggleConfigUi();
 
     public void ToggleConfigUi() => ConfigWindow.Toggle();
     public void ToggleMainUi() => CastBarWindow.Toggle();
