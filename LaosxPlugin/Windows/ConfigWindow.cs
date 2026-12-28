@@ -35,6 +35,11 @@ public class ConfigWindow : Window, IDisposable
         var enabled = configuration.Enabled;
         if (ImGui.Checkbox("Enabled", ref enabled)) { configuration.Enabled = enabled; changed = true; }
 
+        var onlyUntargetable = configuration.OnlyUntargetable;
+        if (ImGui.Checkbox("Only untargetable enemies", ref onlyUntargetable)) { configuration.OnlyUntargetable = onlyUntargetable; changed = true; }
+        ImGui.TextDisabled("On: only enemies you cannot target (their cast bar is hidden by the game).");
+        ImGui.TextDisabled("Off: every casting enemy.");
+
         var lockWindow = configuration.LockWindow;
         if (ImGui.Checkbox("Lock cast bar window", ref lockWindow)) { configuration.LockWindow = lockWindow; changed = true; }
 
