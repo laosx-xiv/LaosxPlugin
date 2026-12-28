@@ -10,7 +10,7 @@ jobs:
   release:
     runs-on: windows-2022
     env:
-      VERSION: 0.1.0.0
+      VERSION: 0.1.0.1
     steps:
     - name: Checkout
       uses: actions/checkout@v5
@@ -29,7 +29,7 @@ jobs:
       run: dotnet build --configuration Release
 
     - name: Zip plugin
-      run: Compress-Archive -Path .\UntargetableEnemyCasts\bin\x64\Release\UntargetableEnemyCasts\* -DestinationPath "UntargetableEnemyCasts-$($env:VERSION).zip"
+      run: $dll = Get-ChildItem -Recurse -Filter UntargetableEnemyCasts.dll | Select-Object -First 1; $json = Get-ChildItem -Recurse -Filter UntargetableEnemyCasts.json | Select-Object -First 1; New-Item -ItemType Directory -Force staging | Out-Null; Copy-Item $dll.FullName staging\; Copy-Item $json.FullName staging\; Compress-Archive -Path .\staging\* -DestinationPath "UntargetableEnemyCasts-$($env:VERSION).zip"
 
     - name: Publish release
       uses: softprops/action-gh-release@v2
