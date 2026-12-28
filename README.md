@@ -1,3 +1,5 @@
+<p align="center"><img src="icon.png" width="160" alt="Untargetable Enemy Casts logo"></p>
+
 # Untargetable Enemy Casts
 
 When enemies become untargetable, the game hides their cast bar — so you have no idea what they are casting or when it will finish. **Untargetable Enemy Casts** fixes that.
