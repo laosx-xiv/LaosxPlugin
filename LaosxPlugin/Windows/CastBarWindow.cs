@@ -31,10 +31,20 @@ public class CastBarWindow : Window, IDisposable
 
     public override void PreDraw()
     {
+        // Unlocked: drag the window anywhere. Locked: it stays in place,
+        // and (by default) clicks pass through it to the game.
         if (plugin.Configuration.LockWindow)
+        {
             Flags |= ImGuiWindowFlags.NoMove | ImGuiWindowFlags.NoResize;
+            if (plugin.Configuration.ClickThroughWhenLocked)
+                Flags |= ImGuiWindowFlags.NoInputs;
+            else
+                Flags &= ~ImGuiWindowFlags.NoInputs;
+        }
         else
-            Flags &= ~(ImGuiWindowFlags.NoMove | ImGuiWindowFlags.NoResize);
+        {
+            Flags &= ~(ImGuiWindowFlags.NoMove | ImGuiWindowFlags.NoResize | ImGuiWindowFlags.NoInputs);
+        }
     }
 
     public override void Draw()
