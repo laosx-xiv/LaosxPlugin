@@ -12,6 +12,8 @@ public class Configuration : IPluginConfiguration
     // whose cast bar the game UI no longer shows.
     public bool OnlyUntargetable { get; set; } = true;
     public bool LockWindow { get; set; } = false;
+    // When locked, clicks pass through the cast bars to the game.
+    public bool ClickThroughWhenLocked { get; set; } = true;
     public bool IsConfigWindowMovable { get; set; } = true;
     public bool ShowEnemyName { get; set; } = true;
     public bool ShowActionName { get; set; } = true;
