@@ -17,8 +17,8 @@ public sealed class Plugin : IDalamudPlugin
     [PluginService] internal static IDataManager DataManager { get; private set; } = null!;
     [PluginService] internal static IPluginLog Log { get; private set; } = null!;
 
-    private const string CommandName = "/laosx";
-    private const string ConfigCommandName = "/laosxconfig";
+    private const string CommandName = "/uecasts";
+    private const string ConfigCommandName = "/uecastsconfig";
 
     public Configuration Configuration { get; init; }
     public readonly WindowSystem WindowSystem = new("LaosxPlugin");
@@ -35,7 +35,7 @@ public sealed class Plugin : IDalamudPlugin
 
         CommandManager.AddHandler(CommandName, new CommandInfo(OnCommand)
         {
-            HelpMessage = "Toggle enemy cast bars. Use /laosxconfig for settings.",
+            HelpMessage = "Toggle enemy cast bars. Use /uecastsconfig for settings.",
         });
         CommandManager.AddHandler(ConfigCommandName, new CommandInfo(OnConfigCommand)
         {
