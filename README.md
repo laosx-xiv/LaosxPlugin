@@ -12,12 +12,13 @@ Made for the moments when enemies become **untargetable** and the game UI stops 
 - Interruptible casts highlighted in red.
 - Marks your current target and focus target.
 - Configurable number of bars, bar width and bar height.
-- Lockable overlay window.
+- Drag the bars to position them, then lock them in place; while locked, clicks pass through to the game (click-through can be turned off in settings).
+- Bar width and height adjustable in settings.
 
 ## Commands
 
 - `/laosx` — toggle the cast bar overlay.
-- `/laosx config` — open settings.
+- `/laosxconfig` — open settings (also `/laosx config`).
 
 ## Building
 
