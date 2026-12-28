@@ -5,7 +5,7 @@ using System.Numerics;
 using Dalamud.Bindings.ImGui;
 using Dalamud.Game.ClientState.Objects.Types;
 using Dalamud.Interface.Windowing;
-using Lumina.Excel.Sheets;
+using ActionSheet = Lumina.Excel.Sheets.Action;
 
 namespace LaosxPlugin.Windows;
 
@@ -101,7 +101,7 @@ public class CastBarWindow : Window, IDisposable
         if (actionNameCache.TryGetValue(actionId, out var cached))
             return cached;
 
-        var name = Plugin.DataManager.GetExcelSheet<Action>().TryGetRow(actionId, out var row)
+        var name = Plugin.DataManager.GetExcelSheet<ActionSheet>().TryGetRow(actionId, out var row)
             ? row.Name.ToString()
             : $"Action {actionId}";
         if (string.IsNullOrWhiteSpace(name))
