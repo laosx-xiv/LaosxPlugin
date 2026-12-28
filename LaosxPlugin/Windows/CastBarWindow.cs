@@ -45,7 +45,8 @@ public class CastBarWindow : Window, IDisposable
 
         var casts = Plugin.ObjectTable
             .OfType<IBattleNpc>()
-            .Where(npc => npc.IsCasting && npc.TotalCastTime > 0 && !npc.IsDead)
+            .Where(npc => npc.IsCasting && npc.TotalCastTime > 0 && !npc.IsDead
+                           && (!config.OnlyUntargetable || !npc.IsTargetable))
             .OrderBy(npc => Math.Max(0f, npc.TotalCastTime - npc.CurrentCastTime))
             .Take(Math.Clamp(config.MaxBars, 1, 30))
             .ToList();
@@ -53,7 +54,7 @@ public class CastBarWindow : Window, IDisposable
         if (casts.Count == 0)
         {
             if (config.ShowIdleText)
-                ImGui.TextDisabled("No enemy casts");
+                ImGui.TextDisabled(config.OnlyUntargetable ? "No untargetable enemy casts" : "No enemy casts");
             return;
         }
 
@@ -68,6 +69,8 @@ public class CastBarWindow : Window, IDisposable
         var interruptible = npc.IsCastInterruptible;
 
         var labelParts = new List<string>();
+        if (!npc.IsTargetable)
+            labelParts.Add("[Untargetable]");
         if (Plugin.TargetManager.Target?.GameObjectId == npc.GameObjectId)
             labelParts.Add("[Target]");
         else if (Plugin.TargetManager.FocusTarget?.GameObjectId == npc.GameObjectId)
