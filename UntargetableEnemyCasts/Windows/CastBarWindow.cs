@@ -53,6 +53,8 @@ public class CastBarWindow : Window, IDisposable
         if (!config.Enabled)
             return;
 
+        ImGui.SetWindowFontScale(Math.Clamp(config.FontScale, 0.5f, 3f));
+
         var casts = Plugin.ObjectTable
             .OfType<IBattleNpc>()
             .Where(npc => npc.IsCasting && npc.TotalCastTime > 0 && !npc.IsDead
@@ -79,18 +81,10 @@ public class CastBarWindow : Window, IDisposable
         var interruptible = npc.IsCastInterruptible;
 
         var labelParts = new List<string>();
-        if (!npc.IsTargetable)
-            labelParts.Add("[Untargetable]");
-        if (Plugin.TargetManager.Target?.GameObjectId == npc.GameObjectId)
-            labelParts.Add("[Target]");
-        else if (Plugin.TargetManager.FocusTarget?.GameObjectId == npc.GameObjectId)
-            labelParts.Add("[Focus]");
         if (config.ShowEnemyName)
             labelParts.Add(npc.Name.ToString());
         if (config.ShowActionName)
             labelParts.Add(GetActionName(npc.CastActionId));
-        if (interruptible)
-            labelParts.Add("(interruptible)");
 
         if (labelParts.Count > 0)
             ImGui.TextUnformatted(string.Join(" — ", labelParts));
