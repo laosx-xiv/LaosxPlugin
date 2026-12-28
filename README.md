@@ -15,6 +15,16 @@ Made for the moments when enemies become **untargetable** and the game UI stops 
 - Drag the bars to position them, then lock them in place; while locked, clicks pass through to the game (click-through can be turned off in settings).
 - Bar width and height adjustable in settings.
 
+## Installation
+
+Add this custom plugin repository in Dalamud (`/xlsettings` → Experimental → Custom Plugin Repositories):
+
+```
+https://raw.githubusercontent.com/laosx-xiv/UntargetableEnemyCasts/master/repo.json
+```
+
+Then install **Untargetable Enemy Casts** from `/xlplugins`.
+
 ## Commands
 
 - `/uecasts` — toggle the cast bar overlay.
