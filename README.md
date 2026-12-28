@@ -17,8 +17,8 @@ Made for the moments when enemies become **untargetable** and the game UI stops 
 
 ## Commands
 
-- `/laosx` — toggle the cast bar overlay.
-- `/laosxconfig` — open settings (also `/laosx config`).
+- `/uecasts` — toggle the cast bar overlay.
+- `/uecastsconfig` — open settings (also `/uecasts config`).
 
 ## Building
 
