@@ -1,29 +1,30 @@
 [
-  {
-    "Author": "laosx-xiv",
-    "Name": "Untargetable Enemy Casts",
-    "InternalName": "UntargetableEnemyCasts",
-    "AssemblyVersion": "0.1.0.0",
-    "TestingAssemblyVersion": "0.1.0.0",
-    "Description": "When enemies become untargetable, the game hides their cast bar. This plugin keeps showing it: enemy name, action name, remaining time and interruptible casts highlighted, in bars you can drag, resize, lock in place and make click-through. Use /uecasts to toggle the overlay and /uecastsconfig for settings.",
-    "Punchline": "See cast bars for untargetable enemies.",
-    "RepoUrl": "https://github.com/laosx-xiv/UntargetableEnemyCasts",
-    "ApplicableVersion": "any",
-    "DalamudApiLevel": 15,
-    "TestingDalamudApiLevel": 15,
-    "IsHide": "False",
-    "IsTestingExclusive": "False",
-    "DownloadCount": 0,
-    "LastUpdate": 1798493903,
-    "LoadPriority": 0,
-    "DownloadLinkInstall": "https://github.com/laosx-xiv/UntargetableEnemyCasts/releases/download/0.1.0.0/UntargetableEnemyCasts-0.1.0.0.zip",
-    "DownloadLinkUpdate": "https://github.com/laosx-xiv/UntargetableEnemyCasts/releases/download/0.1.0.0/UntargetableEnemyCasts-0.1.0.0.zip",
-    "DownloadLinkTesting": "https://github.com/laosx-xiv/UntargetableEnemyCasts/releases/download/0.1.0.0/UntargetableEnemyCasts-0.1.0.0.zip",
-    "Tags": [
-      "castbar",
-      "enemy",
-      "untargetable",
-      "ui"
-    ]
-  }
+    {
+        "Author": "laosx-xiv",
+        "Name": "Untargetable Enemy Casts",
+        "InternalName": "UntargetableEnemyCasts",
+        "AssemblyVersion": "0.1.0.0",
+        "TestingAssemblyVersion": "0.1.0.0",
+        "Description": "When enemies become untargetable, the game hides their cast bar. This plugin keeps showing it: enemy name, action name, remaining time and interruptible casts highlighted, in bars you can drag, resize, lock in place and make click-through. Use /uecasts to toggle the overlay and /uecastsconfig for settings.",
+        "Punchline": "See cast bars for untargetable enemies.",
+        "RepoUrl": "https://github.com/laosx-xiv/UntargetableEnemyCasts",
+        "ApplicableVersion": "any",
+        "DalamudApiLevel": 15,
+        "TestingDalamudApiLevel": 15,
+        "IsHide": "False",
+        "IsTestingExclusive": "False",
+        "DownloadCount": 0,
+        "LastUpdate": 1798493903,
+        "LoadPriority": 0,
+        "DownloadLinkInstall": "https://github.com/laosx-xiv/UntargetableEnemyCasts/releases/download/0.1.0.0/UntargetableEnemyCasts-0.1.0.0.zip",
+        "DownloadLinkUpdate": "https://github.com/laosx-xiv/UntargetableEnemyCasts/releases/download/0.1.0.0/UntargetableEnemyCasts-0.1.0.0.zip",
+        "DownloadLinkTesting": "https://github.com/laosx-xiv/UntargetableEnemyCasts/releases/download/0.1.0.0/UntargetableEnemyCasts-0.1.0.0.zip",
+        "Tags": [
+            "castbar",
+            "enemy",
+            "untargetable",
+            "ui"
+        ],
+        "IconUrl": "https://raw.githubusercontent.com/laosx-xiv/UntargetableEnemyCasts/master/icon.png"
+    }
 ]
