@@ -43,6 +43,12 @@ public class ConfigWindow : Window, IDisposable
         var lockWindow = configuration.LockWindow;
         if (ImGui.Checkbox("Lock cast bar window", ref lockWindow)) { configuration.LockWindow = lockWindow; changed = true; }
 
+        var clickThrough = configuration.ClickThroughWhenLocked;
+        if (ImGui.Checkbox("Click-through when locked", ref clickThrough)) { configuration.ClickThroughWhenLocked = clickThrough; changed = true; }
+        ImGui.TextDisabled("Unlocked: drag the cast bars to position them.");
+        ImGui.TextDisabled("Locked: they stay in place and clicks pass through to the game.");
+        ImGui.TextDisabled("Use /laosxconfig to reopen these settings.");
+
         var showEnemy = configuration.ShowEnemyName;
         if (ImGui.Checkbox("Show enemy name", ref showEnemy)) { configuration.ShowEnemyName = showEnemy; changed = true; }
 
@@ -62,10 +68,10 @@ public class ConfigWindow : Window, IDisposable
         if (ImGui.SliderInt("Maximum bars", ref maxBars, 1, 30)) { configuration.MaxBars = maxBars; changed = true; }
 
         var width = configuration.BarWidth;
-        if (ImGui.SliderFloat("Bar width", ref width, 220f, 800f, "%.0f")) { configuration.BarWidth = width; changed = true; }
+        if (ImGui.SliderFloat("Bar width", ref width, 120f, 1000f, "%.0f")) { configuration.BarWidth = width; changed = true; }
 
         var height = configuration.BarHeight;
-        if (ImGui.SliderFloat("Bar height", ref height, 12f, 48f, "%.0f")) { configuration.BarHeight = height; changed = true; }
+        if (ImGui.SliderFloat("Bar height", ref height, 8f, 80f, "%.0f")) { configuration.BarHeight = height; changed = true; }
 
         if (changed)
             configuration.Save();
