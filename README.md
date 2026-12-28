@@ -1,8 +1,8 @@
-# Laosx Plugin
+# Untargetable Enemy Casts
 
-Better enemy cast bars for Final Fantasy XIV, built as a Dalamud plugin for XIVLauncher.
+Cast bars for untargetable enemies in Final Fantasy XIV, built as a Dalamud plugin for XIVLauncher.
 
-Made for the moments when enemies become **untargetable** and the game UI stops showing their cast bar: Laosx Plugin keeps showing it in its own overlay.
+Made for the moments when enemies become **untargetable** and the game UI stops showing their cast bar: Untargetable Enemy Casts keeps showing it in its own overlay.
 
 ## Features
 
