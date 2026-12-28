@@ -1,0 +1,23 @@
+using System;
+using Dalamud.Configuration;
+
+namespace LaosxPlugin;
+
+[Serializable]
+public class Configuration : IPluginConfiguration
+{
+    public int Version { get; set; } = 1;
+    public bool Enabled { get; set; } = true;
+    public bool LockWindow { get; set; } = false;
+    public bool IsConfigWindowMovable { get; set; } = true;
+    public bool ShowEnemyName { get; set; } = true;
+    public bool ShowActionName { get; set; } = true;
+    public bool ShowRemainingTime { get; set; } = true;
+    public bool HighlightInterruptible { get; set; } = true;
+    public bool ShowIdleText { get; set; } = false;
+    public int MaxBars { get; set; } = 8;
+    public float BarWidth { get; set; } = 380f;
+    public float BarHeight { get; set; } = 22f;
+
+    public void Save() => Plugin.PluginInterface.SavePluginConfig(this);
+}
