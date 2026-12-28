@@ -10,7 +10,7 @@ public class ConfigWindow : Window, IDisposable
     private readonly Configuration configuration;
 
     public ConfigWindow(Plugin plugin)
-        : base("Laosx Plugin Settings###LaosxPluginConfig")
+        : base("Untargetable Enemy Casts Settings###LaosxPluginConfig")
     {
         Flags = ImGuiWindowFlags.NoCollapse | ImGuiWindowFlags.NoScrollbar | ImGuiWindowFlags.NoScrollWithMouse;
         Size = new Vector2(360, 360);
