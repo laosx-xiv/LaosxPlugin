@@ -35,7 +35,7 @@ public class CastBarWindow : Window, IDisposable
         // and (by default) clicks pass through it to the game.
         if (plugin.Configuration.LockWindow)
         {
-            Flags |= ImGuiWindowFlags.NoMove | ImGuiWindowFlags.NoResize;
+            Flags |= ImGuiWindowFlags.NoMove | ImGuiWindowFlags.NoResize | ImGuiWindowFlags.NoBackground;
             if (plugin.Configuration.ClickThroughWhenLocked)
                 Flags |= ImGuiWindowFlags.NoInputs;
             else
@@ -43,7 +43,7 @@ public class CastBarWindow : Window, IDisposable
         }
         else
         {
-            Flags &= ~(ImGuiWindowFlags.NoMove | ImGuiWindowFlags.NoResize | ImGuiWindowFlags.NoInputs);
+            Flags &= ~(ImGuiWindowFlags.NoMove | ImGuiWindowFlags.NoResize | ImGuiWindowFlags.NoInputs | ImGuiWindowFlags.NoBackground);
         }
     }
 
