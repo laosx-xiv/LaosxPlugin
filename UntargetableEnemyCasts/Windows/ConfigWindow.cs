@@ -12,7 +12,7 @@ public class ConfigWindow : Window, IDisposable
     public ConfigWindow(Plugin plugin)
         : base("Untargetable Enemy Casts Settings###UntargetableEnemyCastsConfig")
     {
-        Flags = ImGuiWindowFlags.NoCollapse | ImGuiWindowFlags.NoScrollbar | ImGuiWindowFlags.NoScrollWithMouse;
+        Flags = ImGuiWindowFlags.NoCollapse;
         Size = new Vector2(360, 360);
         SizeCondition = ImGuiCond.FirstUseEver;
         configuration = plugin.Configuration;
