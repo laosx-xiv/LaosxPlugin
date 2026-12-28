@@ -1,0 +1,68 @@
+using System;
+using System.Numerics;
+using Dalamud.Bindings.ImGui;
+using Dalamud.Interface.Windowing;
+
+namespace LaosxPlugin.Windows;
+
+public class ConfigWindow : Window, IDisposable
+{
+    private readonly Configuration configuration;
+
+    public ConfigWindow(Plugin plugin)
+        : base("Laosx Plugin Settings###LaosxPluginConfig")
+    {
+        Flags = ImGuiWindowFlags.NoCollapse | ImGuiWindowFlags.NoScrollbar | ImGuiWindowFlags.NoScrollWithMouse;
+        Size = new Vector2(360, 360);
+        SizeCondition = ImGuiCond.FirstUseEver;
+        configuration = plugin.Configuration;
+    }
+
+    public void Dispose() { }
+
+    public override void PreDraw()
+    {
+        if (configuration.IsConfigWindowMovable)
+            Flags &= ~ImGuiWindowFlags.NoMove;
+        else
+            Flags |= ImGuiWindowFlags.NoMove;
+    }
+
+    public override void Draw()
+    {
+        var changed = false;
+
+        var enabled = configuration.Enabled;
+        if (ImGui.Checkbox("Enabled", ref enabled)) { configuration.Enabled = enabled; changed = true; }
+
+        var lockWindow = configuration.LockWindow;
+        if (ImGui.Checkbox("Lock cast bar window", ref lockWindow)) { configuration.LockWindow = lockWindow; changed = true; }
+
+        var showEnemy = configuration.ShowEnemyName;
+        if (ImGui.Checkbox("Show enemy name", ref showEnemy)) { configuration.ShowEnemyName = showEnemy; changed = true; }
+
+        var showAction = configuration.ShowActionName;
+        if (ImGui.Checkbox("Show action name", ref showAction)) { configuration.ShowActionName = showAction; changed = true; }
+
+        var showRemaining = configuration.ShowRemainingTime;
+        if (ImGui.Checkbox("Show remaining time", ref showRemaining)) { configuration.ShowRemainingTime = showRemaining; changed = true; }
+
+        var highlight = configuration.HighlightInterruptible;
+        if (ImGui.Checkbox("Highlight interruptible casts in red", ref highlight)) { configuration.HighlightInterruptible = highlight; changed = true; }
+
+        var idle = configuration.ShowIdleText;
+        if (ImGui.Checkbox("Show text when no enemy is casting", ref idle)) { configuration.ShowIdleText = idle; changed = true; }
+
+        var maxBars = configuration.MaxBars;
+        if (ImGui.SliderInt("Maximum bars", ref maxBars, 1, 30)) { configuration.MaxBars = maxBars; changed = true; }
+
+        var width = configuration.BarWidth;
+        if (ImGui.SliderFloat("Bar width", ref width, 220f, 800f, "%.0f")) { configuration.BarWidth = width; changed = true; }
+
+        var height = configuration.BarHeight;
+        if (ImGui.SliderFloat("Bar height", ref height, 12f, 48f, "%.0f")) { configuration.BarHeight = height; changed = true; }
+
+        if (changed)
+            configuration.Save();
+    }
+}
