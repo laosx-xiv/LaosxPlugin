@@ -1,8 +1,10 @@
 # Untargetable Enemy Casts
 
-Cast bars for untargetable enemies in Final Fantasy XIV, built as a Dalamud plugin for XIVLauncher.
+When enemies become untargetable, the game hides their cast bar — so you have no idea what they are casting or when it will finish. **Untargetable Enemy Casts** fixes that.
 
-Made for the moments when enemies become **untargetable** and the game UI stops showing their cast bar: Untargetable Enemy Casts keeps showing it in its own overlay.
+This Dalamud plugin for Final Fantasy XIV (via XIVLauncher) shows cast bars for untargetable enemies in its own overlay, with the enemy name, the action being cast, the remaining cast time, and interruptible casts highlighted in red. Bars are sorted by time remaining, so the cast that finishes first is always on top.
+
+You can drag the bars anywhere on your screen, resize them, and lock them in place. While locked, clicks pass through the bars to the game, so they never get in the way of your mouse during combat.
 
 ## Features
 
@@ -11,7 +13,7 @@ Made for the moments when enemies become **untargetable** and the game UI stops 
 - Enemy name, action name and remaining cast time.
 - Interruptible casts highlighted in red.
 - Marks your current target and focus target.
-- Configurable number of bars, bar width and bar height.
+- Configurable number of bars.
 - Drag the bars to position them, then lock them in place; while locked, clicks pass through to the game (click-through can be turned off in settings).
 - Bar width and height adjustable in settings.
 
