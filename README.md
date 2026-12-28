@@ -25,10 +25,10 @@ Made for the moments when enemies become **untargetable** and the game UI stops 
 Requires XIVLauncher with Dalamud installed and run at least once, plus the .NET SDK used by the current Dalamud SDK.
 
 ```powershell
-dotnet build LaosxPlugin/LaosxPlugin.csproj --configuration Release
+dotnet build UntargetableEnemyCasts/UntargetableEnemyCasts.csproj --configuration Release
 ```
 
-The resulting plugin files are written under `LaosxPlugin/bin/x64/Release/LaosxPlugin/`.
+The resulting plugin files are written under `UntargetableEnemyCasts/bin/x64/Release/UntargetableEnemyCasts/`.
 
 ## Notes
 
