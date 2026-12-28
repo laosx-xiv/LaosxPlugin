@@ -15,7 +15,7 @@ public class CastBarWindow : Window, IDisposable
     private readonly Dictionary<uint, string> actionNameCache = new();
 
     public CastBarWindow(Plugin plugin)
-        : base("Laosx Cast Bars###LaosxCastBars",
+        : base("Untargetable Enemy Casts###LaosxCastBars",
                ImGuiWindowFlags.NoTitleBar | ImGuiWindowFlags.NoScrollbar |
                ImGuiWindowFlags.NoScrollWithMouse | ImGuiWindowFlags.NoCollapse)
     {
