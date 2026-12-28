@@ -23,6 +23,7 @@ public class Configuration : IPluginConfiguration
     public int MaxBars { get; set; } = 8;
     public float BarWidth { get; set; } = 380f;
     public float BarHeight { get; set; } = 22f;
+    public float FontScale { get; set; } = 1f;
 
     public void Save() => Plugin.PluginInterface.SavePluginConfig(this);
 }
