@@ -1,0 +1,39 @@
+name: Release
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: windows-2022
+    env:
+      VERSION: 0.1.0.0
+    steps:
+    - name: Checkout
+      uses: actions/checkout@v5
+
+    - name: Install .NET
+      uses: actions/setup-dotnet@v5
+      with:
+        dotnet-version: 10.0.x
+
+    - name: Download Dalamud
+      run: |
+        Invoke-WebRequest -Uri https://goatcorp.github.io/dalamud-distrib/latest.zip -OutFile latest.zip
+        Expand-Archive -Force latest.zip "$env:AppData\XIVLauncher\addon\Hooks\dev"
+
+    - name: Build with dotnet
+      run: dotnet build UntargetableEnemyCasts/UntargetableEnemyCasts.csproj --configuration Release
+
+    - name: Zip plugin
+      run: Compress-Archive -Path .\UntargetableEnemyCasts\bin\x64\Release\UntargetableEnemyCasts\* -DestinationPath UntargetableEnemyCasts-$env:VERSION.zip
+
+    - name: Publish release
+      uses: softprops/action-gh-release@v2
+      with:
+        tag_name: ${{ env.VERSION }}
+        name: Untargetable Enemy Casts ${{ env.VERSION }}
+        files: UntargetableEnemyCasts-${{ env.VERSION }}.zip
