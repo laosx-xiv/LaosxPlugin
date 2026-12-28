@@ -47,7 +47,7 @@ public class ConfigWindow : Window, IDisposable
         if (ImGui.Checkbox("Click-through when locked", ref clickThrough)) { configuration.ClickThroughWhenLocked = clickThrough; changed = true; }
         ImGui.TextDisabled("Unlocked: drag the cast bars to position them.");
         ImGui.TextDisabled("Locked: they stay in place and clicks pass through to the game.");
-        ImGui.TextDisabled("Use /laosxconfig to reopen these settings.");
+        ImGui.TextDisabled("Use /uecastsconfig to reopen these settings.");
 
         var showEnemy = configuration.ShowEnemyName;
         if (ImGui.Checkbox("Show enemy name", ref showEnemy)) { configuration.ShowEnemyName = showEnemy; changed = true; }
