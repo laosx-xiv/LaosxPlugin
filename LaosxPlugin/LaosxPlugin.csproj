@@ -5,7 +5,7 @@
     <Author>laosx-xiv</Author>
     <Name>Untargetable Enemy Casts</Name>
     <Punchline>See cast bars for untargetable enemies.</Punchline>
-    <Description>When enemies become untargetable, the game hides their cast bar. This plugin keeps showing it: enemy name, action name, remaining time and interruptible casts highlighted, in bars you can drag, resize, lock in place and make click-through. Use /laosx to toggle the overlay and /laosxconfig for settings.</Description>
+    <Description>When enemies become untargetable, the game hides their cast bar. This plugin keeps showing it: enemy name, action name, remaining time and interruptible casts highlighted, in bars you can drag, resize, lock in place and make click-through. Use /laosx to toggle the overlay and /uecastsconfig for settings.</Description>
     <RepoUrl>https://github.com/laosx-xiv/LaosxPlugin</RepoUrl>
     <Tags>castbar;enemy;untargetable;ui</Tags>
   </PropertyGroup>
