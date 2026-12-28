@@ -8,6 +8,9 @@ public class Configuration : IPluginConfiguration
 {
     public int Version { get; set; } = 1;
     public bool Enabled { get; set; } = true;
+    // Main use case: show cast bars for enemies that became untargetable,
+    // whose cast bar the game UI no longer shows.
+    public bool OnlyUntargetable { get; set; } = true;
     public bool LockWindow { get; set; } = false;
     public bool IsConfigWindowMovable { get; set; } = true;
     public bool ShowEnemyName { get; set; } = true;
