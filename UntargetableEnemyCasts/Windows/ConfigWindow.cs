@@ -73,6 +73,9 @@ public class ConfigWindow : Window, IDisposable
         var height = configuration.BarHeight;
         if (ImGui.SliderFloat("Bar height", ref height, 8f, 80f, "%.0f")) { configuration.BarHeight = height; changed = true; }
 
+        var fontScale = configuration.FontScale;
+        if (ImGui.SliderFloat("Font size", ref fontScale, 0.5f, 3f, "%.2f")) { configuration.FontScale = fontScale; changed = true; }
+
         if (changed)
             configuration.Save();
     }
