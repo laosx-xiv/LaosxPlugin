@@ -39,13 +39,13 @@ public sealed class Plugin : IDalamudPlugin
         });
         CommandManager.AddHandler(ConfigCommandName, new CommandInfo(OnConfigCommand)
         {
-            HelpMessage = "Open Laosx Plugin settings.",
+            HelpMessage = "Open Untargetable Enemy Casts settings.",
         });
 
         PluginInterface.UiBuilder.Draw += WindowSystem.Draw;
         PluginInterface.UiBuilder.OpenConfigUi += ToggleConfigUi;
         PluginInterface.UiBuilder.OpenMainUi += ToggleMainUi;
-        Log.Information("Laosx Plugin loaded.");
+        Log.Information("Untargetable Enemy Casts loaded.");
     }
 
     public void Dispose()
